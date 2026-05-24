@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Company | Инновационные решения</title>
+    <link rel="stylesheet" href="main.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        /* Дополнительные анимации и стили */
+
+        /* Анимация фона */
+        @keyframes bgGradient {
+            0% {
+                background: #fefefe;
+            }
+
+            50% {
+                background: #f0f7ff;
+            }
+
+            100% {
+                background: #fefefe;
+            }
+        }
+
+        body {
+            animation: bgGradient 10s ease-in-out infinite;
+        }
+
+        /* Анимация для заголовка */
+        @keyframes titlePulse {
+
+            0%,
+            100% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            50% {
+                text-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+            }
+        }
+
+        .title {
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        /* Парящий логотип */
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .logo {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        /* Плавное появление блоков */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .block {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .block:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .block:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .block:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        /* Анимация для кнопки */
+        @keyframes btnGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+            }
+        }
+
+        .btn {
+            animation: btnGlow 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            background: #2e86de;
+        }
+
+        /* Анимация для инпутов при фокусе */
+        input,
+        .submit-btn {
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        input:focus {
+            transform: scale(1.02);
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Эффект волны для кнопки отправки */
+        .submit-btn {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Анимация для контейнера формы */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate.container3 {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        /* Анимация для картинок при наведении */
+        .block img {
+            transition: all 0.4s ease;
+        }
+
+        .block:hover img {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* Анимация пульсации для заголовка формы */
+        @keyframes headlinePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+                color: #3498db;
+            }
+        }
+
+        .headline-title1,
+        .headline-title2 {
+            transition: all 0.3s ease;
+        }
+
+        .headline-title1:hover,
+        .headline-title2:hover {
+            animation: headlinePulse 0.5s ease;
+        }
+
+        /* Уведомление */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: none;
+            z-index: 1000;
+            font-family: 'Ubuntu', sans-serif;
+            animation: slideInLeft 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast-error {
+            background: #e74c3c;
+        }
+
+        /* Плавный скролл */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Анимация для блоков при скролле */
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .block {
+            animation: reveal 0.6s ease-out forwards;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Контейнер для уведомлений -->
+    <div id="toastNotification" class="toast-notification"></div>
+
+    <header id="header" class="header">
+        <div class="container">
+
+            <img src="img/logo.png" alt="logo" class="animate__animated animate__shakeX" />
+            <!--  Использование класса Animate.css -->
+
+            <div class="wrapper">
+                <div class="offer">
+                    <h1 class="title animate__animated animate__bounc" id="title">С помощью нас <br>
+                        вы сможете создать то, о чем</h1>
+                    <span class="title__span">желаете!</span>
+                    <p class="offer__text">Наши возможности + опыт позволят Вам
+                        достичь огромного успеха. Мы верим в вас! И знаем это
+                        все 100%. Вас не остановить!</p>
+                    <a href="#" class="btn animate1" id="mainActionBtn">Узнать больше...</a>
+                    <!--  Использование класса Transition -->
+                </div>
+
+                <img src="img/header-img.png" alt="logo" class="logo animate__animated animate__flipInX" />
+                <!--  Использование класса Animate.css -->
+
+            </div>
+        </div>
+    </header>
+
+    <section class="expect" id="expect">
+        <div class="container">
+        </div>
+    </section>
+
+    <h2 style="text-align: center; font-weight: bold; margin-top: 100px;" id="sectionTitle">Что вам необходимо?</h2>
+    <!--  Использование класса @keyframes -->
+
+    <div class="box1">
+        <div class="block">
+            <img src="img/f3.png" alt="f3" class="animate__animated animate__bounce animate__delay-1s">
+            <!--  Использование класса @keyframes -->
+            <h2 class="block_title">Первый блок</h2>
+            <h3 class="block_title_text">Lorem ipsum dolor sit amet consectetur</h3>
+            <h4 class="block_title_text1">adipisicing elit.</h4>
+        </div>
+        <div class="block">
+            <img src="img/f4.png" alt="f4" class="animate__animated animate__bounce animate__faster800ms">
+            <h2 class="block_title">Второй блок</h2>
+            <h3 class="block_title_text">Lorem ipsum dolor sit amet consectetur</h3>
+            <h4 class="block_title_text1">adipisicing elit!</h4>
+        </div>
+        <div class="block">
+            <img src="img/f5.png" alt="f5" class="f3 animate__animated animate__bounce animate__delay-2s">
+            <h2 class="block_title">Третий блок</h2>
+            <h3 class="block_title_text">Lorem ipsum dolor sit amet consectetur</h3>
+            <h4 class="block_title_text1">adipisicing elit?</h4>
+        </div>
+    </div>
+
+    <section class="masterclass-header">
+        <div class="container">
+            <section class="container_block">
+                <div class="headline">
+                    <h2 class="headline-title1">Запись на мастер-класс</h2>
+                </div>
+                <br>
+                <div class="container3 masterclass-container">
+                    <input type="text" id="mcName" placeholder="Ваше имя" class="masterclass-input">
+                    <input type="email" id="mcEmail" placeholder="E-mail" class="masterclass-input">
+                    <input type="tel" id="mcPhone" placeholder="Телефон" class="masterclass-input">
+                    <select id="mcDirection" class="masterclass-select">
+                        <option value="">-- Выберите направление --</option>
+                        <option value="Веб-разработка">Веб-разработка</option>
+                        <option value="Дизайн">Дизайн</option>
+                        <option value="Маркетинг">Маркетинг</option>
+                        <option value="Управление">Управление проектами</option>
+                    </select>
+                    <input type="date" id="mcDate" class="masterclass-input">
+                    <button type="submit" id="submitMasterclass" class="submit-btn">Записаться</button>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <header id="header1" class="header1">
+        <div class="container">
+            <section class="container_block">
+                <div class="headline">
+                    <h2 class="headline-title1">Форма заказа обратного звонка?</h2>
+                </div>
+
+                <br>
+
+                <div class="animate container3"> <!--  Использование класса Transition -->
+                    <input type="email" name="email" id="email" placeholder="Введите свой E-mail">
+                    <input type="tel" name="phone" id="phone" placeholder="Телефон">
+                    <input type="text" name="subject" id="subject" placeholder="Какая тема вас интересует?">
+                    <button type="submit" name="submit" id="submit" class="submit-btn">Отправить вопрос!</button>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <header id="header2" class="header2">
+        <div class="container">
+            <section class="container_block">
+                <div class="headline">
+                    <h2 class="headline-title2">@Все на этом сайте защищено!</h2>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <script>
+        // Функция для показа уведомлений
+        function showNotification(message, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            toast.textContent = message;
+
+            if (isError) {
+                toast.classList.add('toast-error');
+            } else {
+                toast.classList.remove('toast-error');
+            }
+
+            toast.style.display = 'block';
+
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Валидация email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Валидация телефона
+        function validatePhone(phone) {
+            const re = /^[\d\s\+\(\)-]{10,}$/;
+            if (phone.trim() === "") return true; // телефон необязателен
+            return re.test(phone);
+        }
+
+        // Обработка кнопки "Узнать больше..."
+        const mainBtn = document.getElementById('mainActionBtn');
+        if (mainBtn) {
+            mainBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                showNotification('🎉 Отлично! Давайте узнаем больше о ваших возможностях!', false);
+
+                // Плавная прокрутка к форме
+                const formSection = document.getElementById('header1');
+                if (formSection) {
+                    formSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Подсветка формы
+                    const formContainer = document.querySelector('.container3');
+                    if (formContainer) {
+                        formContainer.style.backgroundColor = '#f0f8ff';
+                        setTimeout(() => {
+                            formContainer.style.backgroundColor = 'transparent';
+                        }, 1000);
+                    }
+                }
+            });
+        }
+
+        // Обработка отправки формы обратного звонка
+        const submitButton = document.getElementById('submit');
+        if (submitButton) {
+            submitButton.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const emailInput = document.getElementById('email');
+                const phoneInput = document.getElementById('phone');
+                const subjectInput = document.getElementById('subject');
+
+                const email = emailInput.value;
+                const phone = phoneInput.value;
+                const subject = subjectInput.value;
+
+                // Валидация
+                let hasError = false;
+
+                if (!email) {
+                    showNotification('❌ Пожалуйста, введите ваш E-mail!', true);
+                    emailInput.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else if (!validateEmail(email)) {
+                    showNotification('❌ Введите корректный E-mail (например: name@domain.com)', true);
+                    emailInput.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    emailInput.style.border = '2px solid #2ecc71';
+                }
+
+                if (phone && !validatePhone(phone)) {
+                    showNotification('⚠️ Проверьте правильность номера телефона', true);
+                    phoneInput.style.border = '2px solid #f39c12';
+                    hasError = true;
+                } else if (phone) {
+                    phoneInput.style.border = '2px solid #2ecc71';
+                }
+
+                if (!subject) {
+                    showNotification('❌ Пожалуйста, укажите тему вопроса!', true);
+                    subjectInput.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    subjectInput.style.border = '2px solid #2ecc71';
+                }
+
+                if (!hasError) {
+                    // Успешная отправка
+                    showNotification(`✅ Спасибо, ${email}! Мы свяжемся с вами в ближайшее время!`, false);
+
+                    // Очистка полей
+                    emailInput.value = '';
+                    phoneInput.value = '';
+                    subjectInput.value = '';
+
+                    // Сброс стилей
+                    setTimeout(() => {
+                        emailInput.style.border = '';
+                        phoneInput.style.border = '';
+                        subjectInput.style.border = '';
+                    }, 2000);
+
+                    // Анимация кнопки
+                    const btn = e.target;
+                    btn.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        btn.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+        }
+
+        // Убираем рамки при вводе
+        const inputs = ['email', 'phone', 'subject'];
+        inputs.forEach(id => {
+            const input = document.getElementById(id);
+            if (input) {
+                input.addEventListener('input', function () {
+                    this.style.border = '';
+                });
+            }
+        });
+
+        // При загрузке страницы
+        window.addEventListener('load', function () {
+            console.log('🚀 Сайт "Cool Company" загружен!');
+            showNotification('✨ Добро пожаловать на сайт! Все анимации активированы!', false);
+
+            // Добавляем анимацию для заголовка секции
+            const sectionTitle = document.getElementById('sectionTitle');
+            if (sectionTitle) {
+                sectionTitle.style.opacity = '0';
+                sectionTitle.style.animation = 'fadeInUp 0.8s forwards';
+                sectionTitle.style.animationDelay = '0.2s';
+            }
+
+            // Сохраняем данные в localStorage (связь между страницами)
+            const visitCount = localStorage.getItem('coolCompanyVisits');
+            if (visitCount) {
+                const newCount = parseInt(visitCount) + 1;
+                localStorage.setItem('coolCompanyVisits', newCount);
+                console.log(`Посещений: ${newCount}`);
+            } else {
+                localStorage.setItem('coolCompanyVisits', '1');
+                console.log('Первое посещение!');
+            }
+        });
+
+        // Эффект параллакса при скролле
+        window.addEventListener('scroll', function () {
+            const scrolled = window.pageYOffset;
+            const header = document.getElementById('header');
+            if (header && scrolled < 500) {
+                header.style.opacity = 1 - (scrolled / 1000);
+            }
+        });
+
+        // Анимация для блоков при наведении (дополнительная)
+        const blocks = document.querySelectorAll('.block');
+        blocks.forEach(block => {
+            block.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px)';
+            });
+            block.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Подсветка текущего времени (актуальная дата)
+        const footerText = document.querySelector('.headline-title2');
+        if (footerText) {
+            const currentYear = new Date().getFullYear();
+            const currentDate = new Date().toLocaleDateString('ru-RU');
+            footerText.innerHTML = `@Все на этом сайте защищено! | ${currentYear} | Актуально на ${currentDate}`;
+        }
+        // === Валидация для новой формы «Мастер-класс» ===
+        const mcFormContainer = document.querySelector('.masterclass-container');
+        if (mcFormContainer) {
+            const mcName = document.getElementById('mcName');
+            const mcEmail = document.getElementById('mcEmail');
+            const mcPhone = document.getElementById('mcPhone');
+            const mcDirection = document.getElementById('mcDirection');
+            const mcDate = document.getElementById('mcDate');
+            const mcSubmit = document.getElementById('submitMasterclass');
+
+            function validateMasterclassForm() {
+                let hasError = false;
+
+                // Имя
+                if (!mcName.value.trim()) {
+                    showNotification('❌ Введите ваше имя!', true);
+                    mcName.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    mcName.style.border = '2px solid #2ecc71';
+                }
+
+                // Email
+                if (!mcEmail.value.trim()) {
+                    showNotification('❌ Введите E-mail!', true);
+                    mcEmail.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else if (!validateEmail(mcEmail.value)) {
+                    showNotification('❌ Введите корректный E-mail (например, name@domain.com)', true);
+                    mcEmail.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    mcEmail.style.border = '2px solid #2ecc71';
+                }
+
+                // Телефон (обязательный, 10-15 цифр)
+                const phoneVal = mcPhone.value.trim();
+                if (!phoneVal) {
+                    showNotification('❌ Введите номер телефона!', true);
+                    mcPhone.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else if (!validatePhone(phoneVal)) {
+                    showNotification('❌ Телефон должен содержать 10–15 цифр, допускается +, пробелы, дефисы', true);
+                    mcPhone.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    mcPhone.style.border = '2px solid #2ecc71';
+                }
+
+                // Направление
+                if (!mcDirection.value) {
+                    showNotification('❌ Выберите направление мастер-класса!', true);
+                    mcDirection.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    mcDirection.style.border = '2px solid #2ecc71';
+                }
+
+                // Дата
+                if (!mcDate.value) {
+                    showNotification('❌ Укажите желаемую дату!', true);
+                    mcDate.style.border = '2px solid #e74c3c';
+                    hasError = true;
+                } else {
+                    mcDate.style.border = '2px solid #2ecc71';
+                }
+
+                return !hasError;
+            }
+
+            mcSubmit.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (validateMasterclassForm()) {
+                    const name = mcName.value.trim();
+                    const email = mcEmail.value.trim();
+                    const phone = mcPhone.value.trim();
+                    const direction = mcDirection.value;
+                    const date = mcDate.value;
+                    showNotification(`✅ ${name}, вы записаны на мастер-класс "${direction}" на ${date}! Мы отправим подтверждение на ${email}`, false);
+
+                    // Очистка полей (опционально)
+                    mcName.value = '';
+                    mcEmail.value = '';
+                    mcPhone.value = '';
+                    mcDirection.value = '';
+                    mcDate.value = '';
+
+                    // Сброс рамок через 2 секунды
+                    setTimeout(() => {
+                        [mcName, mcEmail, mcPhone, mcDirection, mcDate].forEach(field => {
+                            field.style.border = '';
+                        });
+                    }, 2000);
+                }
+            });
+
+            // Убираем подсветку ошибок при вводе
+            [mcName, mcEmail, mcPhone, mcDirection, mcDate].forEach(field => {
+                field.addEventListener('input', function () { this.style.border = ''; });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
